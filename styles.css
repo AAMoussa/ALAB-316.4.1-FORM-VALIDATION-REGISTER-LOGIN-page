@@ -7,12 +7,12 @@ html {
   font-family: Calibri;
 }
 body {
-  background: linear-gradient(-45deg, #0079c0, #0097a7, #4285f4);
+  background: linear-gradient(-45deg, #014d06, #0097a7, #4285f4);
   color: #888;
 }
 .form-container {
   position: absolute;
-  background: #eee;
+  background: #3c515f;
   display: flex;
   width: 700px;
   left: 50%;

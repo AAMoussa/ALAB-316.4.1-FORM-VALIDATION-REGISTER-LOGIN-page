@@ -60,7 +60,7 @@ regForm.addEventListener("submit", function (e) {
     if (username.length < 4){
          return showError(usernameEl, "Username must ne at least 4 characters.");
     }
-    if (new this.setAttribute(username).size < 2) { 
+    if (new Set(username).size < 2) { 
         return showError(usernameEl, "Username must be atleast 4 characters.");
     }
     if (/[^a-zA-Z0-9]/.test(username)){
@@ -152,7 +152,12 @@ loginForm.addEventListener("submit", function (e) {
     if (user.password !== password) {
         return showError(passwordEl, "Incorrect password.");
     }
+    // Debugging the persist checkbox value
+    console.log('Persist checkbox checked BEFORE RESET:', persistEl.checked); // <-- Debug here
 
+    showSuccess(persistEl.checked ? "Login successful!!! (Hey You will stay logged in)" : "Login successful!");
     loginForm.reset();
-    showSuccess(persistEl.checked ? "Login successful! (You will stay logged in)" : "Login successful!");
+    // Debugging the persist checkbox value
+    console.log('Persist checkbox checked AFTER RESET:', persistEl.checked); // <-- Debug here
+    // showSuccess(persistEl.checked ? "Login successful!!! (You will stay logged in)" : "Login successful!"); moved this line up before reset
 });
